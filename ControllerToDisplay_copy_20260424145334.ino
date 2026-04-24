@@ -8,7 +8,7 @@
 // Additional functionality wanted would be the knob reading threshholds to display a number
 // instead of a button press may work, but might be overly complicated
 int num = 0;    //Number on display
-const int reset_pin = 10;  //For channel read
+const int reset_pin = 10;  //For reset read
 const int input_pin = 9;     //For button read
 const int duration_max1 = 2050;//For Pwm Mapping
 const int duration_min1 = 900;
@@ -43,9 +43,9 @@ void loop()
   pulse_duration1 = pulseIn(input_pin, HIGH);
   // Converting the pulse duration into a more usable number
  pwm1 = map(pulse_duration1, duration_min1, duration_max1, 0, 255);
- Serial.println(pwm1);
- pulse_duration2 = pulseIn(reset_pin, HIGH);
-  pwm2 = map(pulse_duration2, duration_min2, duration_max2, 0, 127);
+ Serial.println(pwm1);    //display mapped threshhold numbers
+ pulse_duration2 = pulseIn(reset_pin, HIGH); //Need it for both channels
+  pwm2 = map(pulse_duration2, duration_min2, duration_max2, 0, 255);
   Serial.print(" ");
   Serial.println(pwm2);   //Reading pwm to set threshhold
   // Converting the pulse duration into a more usable number
@@ -60,7 +60,7 @@ void loop()
   switch(num){
     //0
     case 0:
-    digitalWrite(2, HIGH);    //From Gnd To High
+    digitalWrite(2, HIGH);    //From Gnd To High Common cathode display
     digitalWrite(3, HIGH);
     digitalWrite(4, HIGH);
     digitalWrite(5, HIGH);
